@@ -198,7 +198,8 @@ let doc,bin;
 const main=document.querySelector('main');main.inert=true;
 async function load(){                                   // модель лежит рядом отдельным файлом, чтобы страница оставалась лёгкой
  const res=await fetch('astrakhan-v3.glb');if(!res.ok)throw Error('Модель не загрузилась: '+res.status);
- const total=res.headers.get('content-encoding')?0:+res.headers.get('content-length'),parts=[];let size=0;
+ const total=5597660,parts=[];   // размер файла в байтах: сервер шлёт его сжатым и сам полный размер не говорит
+ let size=0;
  if(res.body)for(const reader=res.body.getReader();;){
   const {done,value}=await reader.read();if(done)break;
   parts.push(value);size+=value.length;if(total)$('status').textContent='Загрузка модели… '+Math.min(99,Math.floor(size/total*100))+'%'
